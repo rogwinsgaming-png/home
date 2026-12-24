@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="108" fill="#F6F6F3" />
+  <!-- Roof cap -->
+  <path d="M96 226 L256 96 L416 226 L402 243 L256 124 L110 243 Z" fill="#44474D" />
+  <!-- Olive-gold portal frame -->
+  <path d="M110 238 L256 118 L402 238 L402 414 L360 414 L360 258 L256 172 L152 258 L152 414 L110 414 Z" fill="#8A6D32" />
+  <!-- Interior alabaster wall -->
+  <path d="M152 258 L256 172 L360 258 L360 414 L152 414 Z" fill="#ECEBE6" />
+  <!-- Terracotta lower dado -->
+  <rect x="256" y="362" width="104" height="52" fill="#A0592F" />
+  <!-- Tali air vertical grooves on right gable -->
+  <line x1="256" y1="172" x2="256" y2="414" stroke="#8A6D32" stroke-width="4" />
+  <line x1="256" y1="274" x2="360" y2="274" stroke="#8A6D32" stroke-width="5" />
+  <line x1="286" y1="196" x2="286" y2="274" stroke="#8A6D32" stroke-width="4" />
+  <line x1="316" y1="221" x2="316" y2="274" stroke="#8A6D32" stroke-width="4" />
+  <line x1="344" y1="244" x2="344" y2="274" stroke="#8A6D32" stroke-width="4" />
+  <!-- Canopy slab left -->
+  <rect x="152" y="270" width="104" height="11" fill="#FFFFFF" />
+  <!-- Mahogany door & window left -->
+  <rect x="174" y="306" width="38" height="108" rx="3" fill="#4A1F14" />
+  <rect x="218" y="306" width="26" height="68" rx="2" fill="#2A2E33" stroke="#4A1F14" stroke-width="5" />
+  <!-- Narrow right window -->
+  <rect x="316" y="298" width="26" height="90" rx="2" fill="#2A2E33" stroke="#4A1F14" stroke-width="5" />
+  <!-- Ground line -->
+  <rect x="86" y="410" width="340" height="8" rx="4" fill="#8C8982" />
+</svg>

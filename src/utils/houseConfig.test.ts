@@ -74,6 +74,8 @@ test('generated Blender 4.x script contains all required sections, materials, an
     'AgX',
     'OPENIMAGEDENOISE',
     'NISHITA',
+    'MULTIPLE_SCATTERING',
+    'aerosol_density',
     'HDRI_PATH',
     'GeometryNodeDistributePointsOnFaces',
     'CAM_Foto',

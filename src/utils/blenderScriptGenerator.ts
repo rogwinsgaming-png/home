@@ -20,7 +20,7 @@ export function generateBlenderScript(params: HouseParams): string {
 
   return `"""
 ================================================================================
-RUMAH TINGGAL 1 LANTAI (6,00 x 10,00 m) — SCRIPT BLENDER 4.x (bpy)
+RUMAH TINGGAL 1 LANTAI (6,00 x 10,00 m) — SCRIPT BLENDER 4.x / 5.x (bpy)
 ================================================================================
 Acuan:
   - Denah AR-01 (tata ruang & perabot CAM_Denah)
@@ -281,7 +281,8 @@ def build_materials():
 
     def new_mat(name):
         m = bpy.data.materials.new(name)
-        m.use_nodes = True
+        if bpy.app.version < (5, 0, 0) and hasattr(m, "use_nodes"):
+            m.use_nodes = True
         nt = m.node_tree
         nt.nodes.clear()
         out = nt.nodes.new("ShaderNodeOutputMaterial")
@@ -1172,7 +1173,8 @@ def setup_lighting(col):
     if not world:
         world = bpy.data.worlds.new("World_Rumah")
         scene.world = world
-    world.use_nodes = True
+    if bpy.app.version < (5, 0, 0) and hasattr(world, "use_nodes"):
+        world.use_nodes = True
     nt = world.node_tree
     nt.nodes.clear()
 
@@ -1194,12 +1196,23 @@ def setup_lighting(col):
     else:
         sky = nt.nodes.new("ShaderNodeTexSky")
         sky.location = (-100, 0)
-        sky.sky_type = 'NISHITA'
-        sky.sun_disc = False
-        sky.sun_elevation = math.radians(elev_deg)
-        sky.sun_rotation = math.radians(azim_deg)
-        sky.air_density = 1.6 if LIGHTING_PRESET == "golden_hour" else 1.15
-        sky.dust_density = 1.8 if LIGHTING_PRESET == "golden_hour" else 1.0
+        sky_items = {item.identifier for item in sky.bl_rna.properties["sky_type"].enum_items}
+        for candidate in ("NISHITA", "MULTIPLE_SCATTERING", "SINGLE_SCATTERING", "HOSEK_WILKIE"):
+            if candidate in sky_items:
+                sky.sky_type = candidate
+                break
+        if hasattr(sky, "sun_disc"):
+            sky.sun_disc = False
+        if hasattr(sky, "sun_elevation"):
+            sky.sun_elevation = math.radians(elev_deg)
+        if hasattr(sky, "sun_rotation"):
+            sky.sun_rotation = math.radians(azim_deg)
+        if hasattr(sky, "air_density"):
+            sky.air_density = 1.6 if LIGHTING_PRESET == "golden_hour" else 1.15
+        if hasattr(sky, "dust_density"):
+            sky.dust_density = 1.8 if LIGHTING_PRESET == "golden_hour" else 1.0
+        elif hasattr(sky, "aerosol_density"):
+            sky.aerosol_density = 1.8 if LIGHTING_PRESET == "golden_hour" else 1.0
         bg.inputs["Strength"].default_value = 0.35 if LIGHTING_PRESET == "golden_hour" else 0.72
         nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
 
@@ -1297,27 +1310,46 @@ def build_cameras(col):
 def configure_render():
     scene = bpy.context.scene
     scene.render.engine = 'CYCLES'
-    scene.cycles.device = 'GPU' if bpy.context.preferences.addons.get("cycles") else 'CPU'
-    scene.cycles.samples = RENDER_SAMPLES
-    scene.cycles.use_adaptive_sampling = True
-    scene.cycles.use_denoising = True
-    try:
-        scene.cycles.denoiser = 'OPENIMAGEDENOISE'
-    except Exception:
-        pass
+    if hasattr(scene, "cycles"):
+        cycles_addon = bpy.context.preferences.addons.get("cycles")
+        has_gpu = bool(
+            cycles_addon
+            and getattr(cycles_addon.preferences, "compute_device_type", "NONE") != "NONE"
+        )
+        scene.cycles.device = 'GPU' if has_gpu else 'CPU'
+        scene.cycles.samples = RENDER_SAMPLES
+        if hasattr(scene.cycles, "use_adaptive_sampling"):
+            scene.cycles.use_adaptive_sampling = True
+        if hasattr(scene.cycles, "use_denoising"):
+            scene.cycles.use_denoising = True
+        try:
+            scene.cycles.denoiser = 'OPENIMAGEDENOISE'
+        except Exception:
+            pass
 
     scene.render.resolution_x = RES_X
     scene.render.resolution_y = RES_Y
     scene.render.resolution_percentage = 100
+    if hasattr(scene.render.image_settings, "media_type"):
+        try:
+            scene.render.image_settings.media_type = 'IMAGE'
+        except Exception:
+            pass
     scene.render.image_settings.file_format = 'PNG'
     scene.render.image_settings.color_mode = 'RGBA'
 
-    # AgX Color Management (Blender 4.x)
+    # AgX Color Management (Blender 4.x / 5.x)
     try:
-        scene.view_settings.view_transform = 'AgX'
-        scene.view_settings.look = 'AgX - Medium High Contrast'
+        vt_items = {item.identifier for item in scene.view_settings.bl_rna.properties["view_transform"].enum_items}
+        if 'AgX' in vt_items:
+            scene.view_settings.view_transform = 'AgX'
+            look_items = {item.identifier for item in scene.view_settings.bl_rna.properties["look"].enum_items}
+            if 'AgX - Medium High Contrast' in look_items:
+                scene.view_settings.look = 'AgX - Medium High Contrast'
+        elif 'Filmic' in vt_items:
+            scene.view_settings.view_transform = 'Filmic'
     except Exception:
-        scene.view_settings.view_transform = 'Filmic'
+        pass
     scene.view_settings.exposure = -0.15 if LIGHTING_PRESET == "golden_hour" else 0.0
 
 

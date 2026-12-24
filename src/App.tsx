@@ -15,6 +15,8 @@ import HouseViewport from './components/HouseViewport';
 import ScriptWorkbench from './components/ScriptWorkbench';
 import ReferenceGallery from './components/ReferenceGallery';
 import AssumptionsView from './components/AssumptionsView';
+import PWAInstallButton from './components/PWAInstallButton';
+import OfflineIndicator from './components/OfflineIndicator';
 
 type AppTab = 'preview' | 'script' | 'references' | 'assumptions';
 
@@ -36,7 +38,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `rumah_6x10_blender4_${params.lightingPreset}.py`;
+    a.download = `rumah_6x10_blender5_${params.lightingPreset}.py`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -76,16 +78,19 @@ export default function App() {
           })}
         </nav>
 
-        <button
-          type="button"
-          onClick={handleDownloadScript}
-          aria-label="Download script Python"
-          className="inline-flex items-center gap-1.5 rounded-md bg-[#8A6D32] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[#7A602B] whitespace-nowrap shrink-0 sm:px-3.5"
-        >
-          <Download className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">Download .py</span>
-          <span className="sm:hidden">.py</span>
-        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          <PWAInstallButton />
+          <button
+            type="button"
+            onClick={handleDownloadScript}
+            aria-label="Download script Python"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#8A6D32] px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-[#7A602B] whitespace-nowrap shrink-0 sm:px-3.5"
+          >
+            <Download className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Download .py</span>
+            <span className="sm:hidden">.py</span>
+          </button>
+        </div>
       </header>
 
       {/* Main Content Surface */}
@@ -133,6 +138,7 @@ export default function App() {
           );
         })}
       </nav>
+      <OfflineIndicator />
     </div>
   );
 }

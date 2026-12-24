@@ -314,7 +314,7 @@ export const REFERENCE_ASSETS: ReferenceAsset[] = [
     code: 'FOTO',
     title: 'Foto Eksisting',
     subtitle: 'Acuan utama warna, material, taman depan, dan detail fasad',
-    src: '/assets/aistudio/WhatsApp_Image_2026-12-24_at_21.19.53_a1f55950.jpeg',
+    src: './assets/aistudio/WhatsApp_Image_2026-12-24_at_21.19.53_a1f55950.jpeg',
     notes: [
       'Portal emas-zaitun (#8A6D32) menyatu 2 kolom + 2 bidang miring',
       'Sisi kanan: 6 tali air vertikal (termasuk sudut & tepi kolom) + 1 horizontal pada +3,20 m',
@@ -327,7 +327,7 @@ export const REFERENCE_ASSETS: ReferenceAsset[] = [
     code: 'AR-01',
     title: 'Denah Lantai 1 (Skala 1:100)',
     subtitle: 'Acuan tata ruang dalam, posisi bukaan, dan perabot CAM_Denah',
-    src: '/assets/aistudio/Gemini_Generated_Image_9346b2e6a99b72e1_da1a424c.jpeg',
+    src: './assets/aistudio/Gemini_Generated_Image_9346b2e6a99b72e1_da1a424c.jpeg',
     notes: [
       'Lahan 6,00 × 10,00 m dengan zonasi carport, taman/teras, R. tamu, 2 K. tidur, dapur, K. mandi',
       'R. tamu berisi sofa L, meja kopi, dan credenza TV pada dinding partisi dapur',
@@ -340,7 +340,7 @@ export const REFERENCE_ASSETS: ReferenceAsset[] = [
     code: 'AR-03',
     title: 'Tampak Depan (Skala 1:100)',
     subtitle: 'Acuan elevasi struktur, kemiringan atap, dan pembanding CAM_Tampak',
-    src: '/assets/aistudio/Gemini_Generated_Image_9346b2e6a99b72e1__1__5fac83da.jpeg',
+    src: './assets/aistudio/Gemini_Generated_Image_9346b2e6a99b72e1__1__5fac83da.jpeg',
     notes: [
       'Elevasi: muka tanah ±0,00 · lantai/teras +0,25 · ring balk +3,20 · puncak kolom +3,70 · nok +5,80',
       'Kemiringan atap pelana simetris atan(2,10 / 3,00) = 34,99° (±35°)',

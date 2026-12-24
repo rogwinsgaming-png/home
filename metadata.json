@@ -1,0 +1,6 @@
+{
+  "name": "ArsiScript 6×10",
+  "description": "Studio visualisasi 3D dan generator script Python Blender 4.x untuk rumah tinggal 1 lantai 6×10 meter berdasarkan denah AR-01, tampak AR-03, dan foto eksisting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
